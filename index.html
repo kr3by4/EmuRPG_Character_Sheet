@@ -50,6 +50,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;max-width:1240px;margin:0 auto;padding:24px max(16px,4vw) 120px}
 @media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
 @media(max-width:600px){.top{position:static}.brand span{display:none}}
+input[type=range]{height:44px;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{width:26px;height:26px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px}
 .card{border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);background:var(--card)}
 .card+.card{margin-top:18px}
 .step h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
@@ -329,8 +332,10 @@ const setv=(t)=>{const id=t.id,v=t.value;
   if(m=id.match(/^c_(\w+)$/)){S.coins[m[1]]=v;return false;}
   return false;};
 document.addEventListener("input",e=>{const t=e.target;if(!t.id||t.type==="file")return;const re=setv(t);
-  if(re&&(t.type==="range")){render(t.id);}else{save();if(t.tagName!=="SELECT"){$("sheet").innerHTML=sheetHTML();}}});
-document.addEventListener("change",e=>{const t=e.target;if(t.id==="photo"){loadPhoto(t.files[0]);return;}if(t.tagName==="SELECT"){setv(t);render(t.id);}});
+  if(t.type==="range"){const lb=t.nextElementSibling;if(lb){const r=race();lb.textContent=t.id==="donem"?`${S.donem}. dönem`:t.id==="sf_free"&&r&&r.free?`${S.self.free} → ${freeFinal()}`:String(t.value);}save();refreshSide();return;}
+  save();if(t.tagName!=="SELECT"){$("sheet").innerHTML=sheetHTML();}});
+function refreshSide(){$("sheet").innerHTML=sheetHTML();const k=calc();$("bar").innerHTML=`<div><span><b>${27-spent()}</b>puan</span>${D.abilities.map(a=>`<span><b>${sg(mod(k.f[a.key]))}</b>${a.key}</span>`).join("")}</div>`;}
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="photo"){loadPhoto(t.files[0]);return;}if(t.type==="range"){render(t.id);return;}if(t.tagName==="SELECT"){setv(t);render(t.id);}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.go!==undefined){S.step=+b.dataset.go;render();window.scrollTo({top:0});return;}
   if(b.dataset.cls){S.cls=b.dataset.cls;const c=cls();const ok=n=>c.skills[0]==="*"||c.skills.includes(n);if(!ok(S.cs1))S.cs1="";if(!ok(S.cs2))S.cs2="";render();return;}
