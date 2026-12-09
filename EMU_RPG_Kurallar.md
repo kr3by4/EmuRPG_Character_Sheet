@@ -29,14 +29,14 @@ Bu dosyayı ve `EMU_RPG_Yonetim_Karakter_Kagidi.pdf` dosyasını birlikte aldıy
 
 ## 2. Ability'ler, skill'ler ve saving throw'lar
 
-| Ability | Ne ölçer? | Skill'ler | Saving throw |
-|---|---|---|---|
-| Teknoloji (TEK) | Dijital araçlarla iş çıkarma | Yazılım, Donanım ve Kurulum, Edit | **Teknik Arıza**: Etkinliğe 5 dakika kala projeksiyon bilgisayarı görmüyor. |
-| Tasarım (TAS) | Görsel ve somut üretim | Grafik Tasarım, 3D Modelleme, Çekim | **Son Dakika Revizyonu**: "Posteri biraz daha büyütebilir misin, bir de rengini değiştirsek?" |
-| Organizasyon (ORG) | Planlama ve düzen | Etkinlik Planlama, Zaman Yönetimi, Bütçe ve Lojistik | **Plan Değişikliği**: Mekan iptal oldu, etkinlik yarın. |
-| İletişim (İLT) | İnsanlarla konuşma | İfade, İkna, Kriz Yönetimi | **Garip Sessizlik**: "Sorusu olan var mı?" sorusuna kimse cevap vermiyor. |
-| Bürokrasi (BÜR) | Okulla ve kurumlarla iş | Sponsorluk, Resmi Yazışma ve Evrak, Yönetmelik Bilgisi | **Cevapsız Mail**: Okul yönetimine atılan mail iki haftadır cevapsız. |
-| Dayanıklılık (DAY) | Dayanma gücü | Fiziksel İş, Gece Mesaisi, Stres Toleransı | **Vize Haftası**: Aynı hafta üç sınav ve bir etkinlik var. |
+| Ability | Ne demek? | Yüksekse | Düşükse | Skill'ler | Saving throw |
+|---|---|---|---|---|---|
+| Teknoloji (TEK) | Dijital araçlarla iş çıkarabilme | Projeksiyonu kurar, videoyu edit'ler, botu yazar | "Bu HDMI nereye takılıyordu?" | Yazılım, Donanım ve Kurulum, Edit | **Teknik Arıza**: Etkinliğe 5 dakika kala projeksiyon bilgisayarı görmüyor. |
+| Tasarım (TAS) | Görsel ve somut bir şey üretebilme | Posteri bir akşamda hazırlar, masayı güzel kurar | Her post aynı şablon | Grafik Tasarım, 3D Modelleme, Çekim | **Son Dakika Revizyonu**: "Posteri biraz daha büyütebilir misin, bir de rengini değiştirsek?" |
+| Organizasyon (ORG) | Plan yapıp ona uyabilme | Saat, mekan, malzeme önceden hazır | "Etkinlik bugün müydü?" | Etkinlik Planlama, Zaman Yönetimi, Bütçe ve Lojistik | **Plan Değişikliği**: Mekan iptal oldu, etkinlik yarın. |
+| İletişim (İLT) | İnsanlarla konuşup onları dahil edebilme | Masaya yeni gelene oyunu rahatça anlatır | Duyuruyu yazar, sunumu başkasına bırakır | İfade, İkna, Kriz Yönetimi | **Garip Sessizlik**: "Sorusu olan var mı?" sorusuna kimse cevap vermiyor. |
+| Bürokrasi (BÜR) | Okul ve kurumlarla iş yürütebilme | Dilekçeyi ilk seferde doğru ofise götürür | "Hangi formu doldurmam lazımdı?" | Sponsorluk, Resmi Yazışma ve Evrak, Yönetmelik Bilgisi | **Cevapsız Mail**: Okul yönetimine atılan mail iki haftadır cevapsız. |
+| Dayanıklılık (DAY) | İşler üst üste binince ayakta kalabilme, hem fiziksel hem zihinsel | 6 saatlik oyun gecesinden sonra masaları da toplar | İkinci saatte enerjisi biter | Fiziksel İş, Gece Mesaisi, Stres Toleransı | **Vize Haftası**: Aynı hafta üç sınav ve bir etkinlik var. |
 
 **Skill açıklamaları**
 
@@ -156,4 +156,4 @@ Yüksekokullar: Bilgisayar ve Teknoloji Yüksekokulu → Bilgisayar ve Bilişim 
 | Özel Yetenekler & Özellikler | Features & Traits | Fakülte, bölüm, class özellikleri ve özel yetenekler |
 | Katıldığı Etkinlik | Experience Points | Katıldığın ya da düzenlediğin etkinlik sayısı |
 | ZR · KT · FG · KH · TL | Para birimleri | Zar, kitap, figür, kahve kuponu, Türk lirası (isteğe bağlı) |
-| 2. sayfa | — | Yaş, Favori Zar, Kahve Siparişi, Kulübe Giriş, İlk Karakteri, Favori Sistem, fotoğraf, Kulüpteki Müttefikler, Kulüp Hikayesi, Başarılar |
+| 2. sayfa | — | Favori Kutu Oyunu, Favori Oyun Türü, Favori RPG Sistemi, En Çok Kazandığı Oyun, Hiç Kazanamadığı Oyun, Kulübe Giriş, fotoğraf, Anlatabildiği Oyunlar ve Oyun Grubu, Kulüp Hikayesi, Başarılar |
