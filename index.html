@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMU RPG Karakter Oluşturucu</title>
 <meta name="claude:search" content="Kulüp yönetim ekibi için adım adım karakter kağıdı oluşturucu. Fakülte, bölüm, görev ve dönem seçilir, ability puanları point buy ile dağıtılır, skill ve değerler otomatik hesaplanır. Sonunda doldurulmuş PDF karakter kağıdı önizlenir ve indirilir. D&D 5e karakter yaratıcısına benzer.">
+<script>try{var k=localStorage.getItem("emurpg-tema");if(!k)k=matchMedia("(prefers-color-scheme: dark)").matches?"zindan":"parsomen";document.documentElement.dataset.skin=k;}catch(e){document.documentElement.dataset.skin="parsomen";}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,8 +15,11 @@
    COLOUR paper white / ink black, sheet grey panels, red #b3141f accent; night: charcoal paper, light ink, coral accent
    TYPE Cinzel for titles and ability names, Source Sans 3 for everything else
    LAYOUT laptop: step form left, sticky mini sheet right; phone: stepper, form, slim sticky stat bar, sheet at the end */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5d5d5d,#a9a9a9);--panel:light-dark(#efefef,#1f1f1f);--line:light-dark(#151515,#d9d9d9);--soft:light-dark(#d6d6d6,#3a3a3a);--acc:light-dark(#b3141f,#ff6b72);--accbg:light-dark(#fbe7e8,#3a1a1c);--ok:light-dark(#1d6b3a,#7fd69c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,html[data-skin=parsomen]{color-scheme:light;--bg:#f4efe6;--card:#fffcf6;--panel:#ece4d6;--line:#c9b99c;--soft:#ddd2bf;--ink:#2a241d;--mute:#6b6152;--acc:#9a3324;--accbg:#f6e2dc;--ok:#2f6b3a;--sel:#3b3127;--onsel:#fffcf6}
+html[data-skin=zindan]{color-scheme:dark;--bg:#17191d;--card:#1f2227;--panel:#2a2e35;--line:#474e5a;--soft:#363c46;--ink:#e8e4dc;--mute:#a59f95;--acc:#ff8a73;--accbg:#3a2420;--ok:#8fd19e;--sel:#e8e4dc;--onsel:#17191d}
+html[data-skin=gece]{color-scheme:dark;--bg:#121a2b;--card:#18223a;--panel:#22304d;--line:#3a4b72;--soft:#2b3a5c;--ink:#e7ecf6;--mute:#a3b3d1;--acc:#8ab4ff;--accbg:#1d2b4a;--ok:#8fd19e;--sel:#8ab4ff;--onsel:#0f1626}
+html[data-skin=sakin]{color-scheme:light;--bg:#eef1f5;--card:#ffffff;--panel:#e4e8ef;--line:#c3cbd8;--soft:#d8dee7;--ink:#1f2633;--mute:#5c6677;--acc:#3b5bdb;--accbg:#e3e9fb;--ok:#1d6b3a;--sel:#1f2633;--onsel:#ffffff}
+html[data-skin=klasik]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--panel:#efefef;--line:#151515;--soft:#d6d6d6;--ink:#151515;--mute:#5d5d5d;--acc:#b3141f;--accbg:#fbe7e8;--ok:#1d6b3a;--sel:#151515;--onsel:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -27,14 +31,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{border-bottom:2px solid var(--line);padding:14px max(16px,4vw) 0;background:var(--bg);position:sticky;top:0;z-index:20}
+.top{border-bottom:1.5px solid var(--line);padding:14px max(16px,4vw) 0;background:var(--bg);position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .brand h1{font-size:clamp(22px,3vw,30px)}
 .brand span{color:var(--mute);font-size:15px}
 .steps{display:flex;gap:6px;overflow-x:auto;padding:12px 0 12px;scrollbar-width:thin}
-.steps button{flex:none;border:1.5px solid var(--soft);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:15px;white-space:nowrap}
-.steps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.steps button.done{border-color:var(--ink)}
+.steps button{flex:none;border:1.5px solid var(--soft);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:15px;white-space:nowrap}
+.steps button[aria-current=step]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.steps button.done{border-color:var(--line)}
 .steps button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <header class="top">
@@ -46,13 +50,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;max-width:1240px;margin:0 auto;padding:24px max(16px,4vw) 120px}
 @media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none}}
 @media(max-width:600px){.top{position:static}.brand span{display:none}}
-.card{border:2px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);background:var(--bg)}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);background:var(--card)}
 .card+.card{margin-top:18px}
 .step h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
 .lead{color:var(--mute);margin:0 0 18px;max-width:68ch}
 label{display:block;font-weight:600;margin:14px 0 6px}
 .hint{font-weight:400;color:var(--mute);font-size:14px}
-input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--soft);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);min-height:44px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1.5px solid var(--soft);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--card);min-height:44px}
 textarea{min-height:84px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
@@ -60,12 +64,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:600px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 .info{background:var(--panel);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px}
 .info b{font-weight:700}
-.tag{display:inline-block;border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;font-size:13px;font-weight:700;margin-right:6px;white-space:nowrap}
+.tag{display:inline-block;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;font-size:13px;font-weight:700;margin-right:6px;white-space:nowrap}
 .tag.acc{border-color:var(--acc);color:var(--acc)}
 .warn{color:var(--acc);font-weight:600}
-.btn{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700}
-.btn.pri{background:var(--ink);color:var(--bg)}
-.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700}
+.btn.pri{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:var(--onsel)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
@@ -75,11 +79,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
 <style>
 .side{position:sticky;top:132px;align-self:start}
-.sheet{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.sheet{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
 .sheet h3{font-size:18px}
 .sheet .who{color:var(--mute);font-size:14px;margin:4px 0 12px;min-height:1.4em}
 .abil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.ab{border:2px solid var(--line);border-radius:12px 12px 24px 24px;text-align:center;padding:6px 4px 8px;background:var(--bg)}
+.ab{border:1.5px solid var(--line);border-radius:12px 12px 24px 24px;text-align:center;padding:6px 4px 8px;background:var(--card)}
 .ab small{display:block;font-family:Cinzel,Georgia,serif;font-size:13px;font-weight:700}
 .ab .m{font-size:26px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .ab .s{display:inline-block;border:1.5px solid var(--line);border-radius:999px;min-width:34px;font-size:14px;padding:0 6px;font-variant-numeric:tabular-nums}
@@ -90,7 +94,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .ls li{display:flex;gap:6px;break-inside:avoid;padding:1px 0}
 .ls li .v{width:2.2em;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .ls li .d{width:9px;height:9px;border:1.5px solid var(--line);border-radius:50%;margin-top:6px;flex:none}
-.ls li.p .d{background:var(--ink)}
+.ls li.p .d{background:var(--acc);border-color:var(--acc)}
 .ls li.p{font-weight:700}
 .sub{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:14px;margin:12px 0 4px;border-top:1.5px solid var(--soft);padding-top:8px}
 @media(max-width:400px){.ls{columns:1}}
@@ -99,18 +103,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 </div>
 
 <style>
-.bar{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));z-index:30;font-variant-numeric:tabular-nums}
+.bar{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--sel);color:var(--onsel);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));z-index:30;font-variant-numeric:tabular-nums}
 .bar div{display:flex;justify-content:space-between;gap:6px;max-width:640px;margin:0 auto;font-size:14px;text-align:center}
 .bar b{display:block;font-size:17px}
 @media(max-width:980px){.bar{display:block}}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;padding:16px;align-items:center;justify-content:center}
 .ov.on{display:flex}
-.ovb{background:var(--bg);border-radius:14px;width:min(1000px,100%);height:min(92vh,1200px);display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--line)}
-.ovh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.ovb{background:var(--card);border-radius:14px;width:min(1000px,100%);height:min(92vh,1200px);display:flex;flex-direction:column;overflow:hidden;border:1.5px solid var(--line)}
+.ovh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
 .ovc{flex:1;overflow:auto;background:var(--panel)}
 .ovc iframe{width:100%;height:100%;border:0;background:#fff}
 .ovc img{display:block;max-width:100%;margin:0 auto 12px;border:1px solid var(--soft)}
 </style>
+<style>
+.tema{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center}
+.tema>button{border:1.5px solid var(--line);border-right:0;background:var(--card);border-radius:12px 0 0 12px;width:46px;height:52px;cursor:pointer;display:grid;place-items:center}
+.tema>button svg{width:24px;height:24px}
+.tp{display:none;background:var(--card);border:1.5px solid var(--line);border-right:0;border-radius:14px 0 0 14px;padding:12px;width:210px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.tema.on .tp{display:block}.tema.on>button{border-radius:12px 0 0 12px}
+.tp b{display:block;margin-bottom:8px}
+.tp button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:1.5px solid transparent;border-radius:10px;background:none;cursor:pointer;padding:6px 8px;text-align:left}
+.tp button[aria-pressed=true]{border-color:var(--acc)}
+.tp i{display:flex;width:44px;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--soft);flex:none}
+.tp i span{flex:1}
+@media(max-width:980px){.tema{top:auto;bottom:76px;transform:none}}
+</style>
+<div class="tema" id="tema"><div class="tp" id="tp" role="group" aria-label="Tema seç"></div><button id="temab" aria-label="Tema seç" aria-expanded="false" title="Tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.9-.3-.9.3-1.8 1.2-1.8H17a4 4 0 0 0 4-4c0-5-4-8.3-9-8.3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></button></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Önizleme"><div class="ovb"><div class="ovh"><strong id="ovt">Önizleme</strong><div class="row" id="ova"></div></div><div class="ovc" id="ovc"></div></div></div>
 
@@ -207,7 +225,7 @@ ${S.dept==="__other"||(S.unit&&SCH[S.unit])?`<input type="text" id="deptOther" p
 ${r?`<div class="info"><span class="tag">+2 ${r.ab}</span><b>${esc(r.feat)}:</b> ${esc(r.desc)}. ${SCH[S.unit]?`<br><span class="hint">${esc(S.unit)}, ${esc(r.name)} race'ini kullanır.</span>`:""} ${r.free?`<br><span class="hint">Boş Zaman düzeltmesi: ${r.free==="half"?"yarıya düşer":sg(r.free)}</span>`:""}</div>`:""}
 ${S.unit?(s?`<div class="info"><span class="tag">+1 ${s.ab}</span><b>${esc(s.feat)}:</b> ${esc(s.desc)}.</div>`:`<div class="info">Bölümünün henüz özel bir özelliği yok. <b>+1</b>'i istediğin ability'ye koy: ${abSel("subFree",S.subFree,'style="width:auto;display:inline-block;margin-top:6px"')}</div>`):""}
 <label>Kulüpteki görevin (class)</label>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">${D.classes.map(x=>`<button class="btn" data-cls="${esc(x.name)}" aria-pressed="${x.name===S.cls}" style="text-align:left;font-weight:400;${x.name===S.cls?"background:var(--ink);color:var(--bg)":""}"><b>${esc(x.name)}</b> <span class="hint" style="color:inherit;opacity:.75">· ${x.type}</span><br><span style="font-size:14px">Save: ${x.saves.map(k=>k==="*"?"seçtiğin":k).join(" + ")} · <i>${esc(x.feat)}</i></span></button>`).join("")}</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">${D.classes.map(x=>`<button class="btn" data-cls="${esc(x.name)}" aria-pressed="${x.name===S.cls}" style="text-align:left;font-weight:400;${x.name===S.cls?"background:var(--sel);color:var(--onsel);border-color:var(--sel)":""}"><b>${esc(x.name)}</b> <span class="hint" style="color:inherit;opacity:.75">· ${x.type}</span><br><span style="font-size:14px">Save: ${x.saves.map(k=>k==="*"?"seçtiğin":k).join(" + ")} · <i>${esc(x.feat)}</i></span></button>`).join("")}</div>
 ${c?`<div class="info"><b>${esc(c.feat)}:</b> ${esc(c.desc)}${c.saves.includes("*")?`<br>İkinci saving throw'un: ${abSel("yedekSave",S.yedekSave,'style="width:auto;display:inline-block;margin-top:6px"')}`:""}</div>`:""}
 <label for="donem">Kulüpteki dönemin <span class="hint">· yeni üye 1. dönemden başlar</span></label>
 <div class="row"><input type="range" id="donem" min="1" max="10" value="${S.donem}" style="flex:1;accent-color:var(--acc);min-height:44px"><b style="font-size:20px;width:7.5em;white-space:nowrap">${S.donem}. dönem</b></div>
@@ -239,10 +257,10 @@ ${r&&r.extraSkill?`<label for="exs">Fakülte özelliği: Her Şeyden Biraz</labe
 V[4]=()=>{const r=race();
 return `<div class="step"><h2>Kendi beyanı</h2><p class="lead">Bu değerleri sen veriyorsun, 1 en düşük, 10 en yüksek. Ekip sonradan itiraz edebilir.</p>
 ${D.self.map(x=>`<label for="sf_${x.key}">${esc(x.name)} <span class="hint">· ${esc(x.desc)}</span></label><div class="row"><input type="range" id="sf_${x.key}" min="1" max="10" value="${S.self[x.key]}" style="flex:1;accent-color:var(--acc);min-height:44px"><b style="font-size:20px;width:5.5em;white-space:nowrap">${S.self[x.key]}${x.key==="free"&&r&&r.free?` → ${freeFinal()}`:""}</b></div>${x.key==="free"&&r&&r.free?`<div class="hint">${esc(r.name)}: ${r.free==="half"?"yarıya düşer":sg(r.free)}</div>`:""}`).join("")}
-<label>Cevap hızı <span class="hint">· WhatsApp grubunda</span></label><div class="row">${D.speed.map(s=>`<button class="btn" data-speed="${esc(s)}" aria-pressed="${s===S.speed}" style="${s===S.speed?"background:var(--ink);color:var(--bg)":""}">${esc(s)}</button>`).join("")}</div>
+<label>Cevap hızı <span class="hint">· WhatsApp grubunda</span></label><div class="row">${D.speed.map(s=>`<button class="btn" data-speed="${esc(s)}" aria-pressed="${s===S.speed}" style="${s===S.speed?"background:var(--sel);color:var(--onsel);border-color:var(--sel)":""}">${esc(s)}</button>`).join("")}</div>
 <label>Çalışma tarzı <span class="hint">· satır: plana bağlılık, sütun: odak</span></label>
 <div style="display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:stretch;font-size:14px"><div></div>${D.alignGood.map(g=>`<div style="text-align:center"><b>${g[0]}</b><br><span class="hint">${esc(g[1])}</span></div>`).join("")}
-${D.alignLaw.map(l=>`<div style="padding-right:6px"><b>${l[0]}</b><br><span class="hint">${esc(l[1])}</span></div>`+D.alignGood.map(g=>{const on=S.law===l[0]&&S.good===g[0];return `<button class="btn" data-al="${l[0]}|${g[0]}" aria-pressed="${on}" style="font-weight:600;padding:6px;${on?"background:var(--acc);border-color:var(--acc);color:#fff":""}">${l[0]==="Neutral"&&g[0]==="Neutral"?"True Neutral":l[0]+" "+g[0]}</button>`;}).join("")).join("")}</div>
+${D.alignLaw.map(l=>`<div style="padding-right:6px"><b>${l[0]}</b><br><span class="hint">${esc(l[1])}</span></div>`+D.alignGood.map(g=>{const on=S.law===l[0]&&S.good===g[0];return `<button class="btn" data-al="${l[0]}|${g[0]}" aria-pressed="${on}" style="font-weight:600;padding:6px;${on?"background:var(--acc);border-color:var(--acc);color:var(--onsel)":""}">${l[0]==="Neutral"&&g[0]==="Neutral"?"True Neutral":l[0]+" "+g[0]}</button>`;}).join("")).join("")}</div>
 <div class="g2"><div><label for="ilham">İlham rozeti <span class="hint">· ekipten aldığın teşekkür</span></label><input type="number" id="ilham" min="0" value="${esc(S.ilham)}"></div>
 <div><label for="xp">Katıldığı etkinlik <span class="hint">· sayı</span></label><input type="number" id="xp" min="0" value="${esc(S.xp)}"></div></div></div>`;};
 
@@ -391,6 +409,11 @@ async function makePdf(){
     alertLine("PDF hazır.");return lastUrl;
   }catch(e){console.error(e);alertLine("PDF oluşturulamadı: "+e.message);return null;}
 }
+const SKINS=[["parsomen","Parşömen",["#f4efe6","#fffcf6","#9a3324"]],["sakin","Sakin",["#eef1f5","#ffffff","#3b5bdb"]],["zindan","Zindan",["#17191d","#2a2e35","#ff8a73"]],["gece","Gece",["#121a2b","#22304d","#8ab4ff"]],["klasik","Klasik sheet",["#ffffff","#151515","#b3141f"]]];
+function drawTema(){const cur=document.documentElement.dataset.skin;$("tp").innerHTML="<b>Tema</b>"+SKINS.map(([k,t,c])=>`<button data-skin="${k}" aria-pressed="${k===cur}"><i>${c.map(x=>`<span style="background:${x}"></span>`).join("")}</i>${t}</button>`).join("");}
+drawTema();
+$("temab").addEventListener("click",()=>{const on=$("tema").classList.toggle("on");$("temab").setAttribute("aria-expanded",on);});
+$("tp").addEventListener("click",e=>{const b=e.target.closest("[data-skin]");if(!b)return;e.stopPropagation();document.documentElement.dataset.skin=b.dataset.skin;try{localStorage.setItem("emurpg-tema",b.dataset.skin);}catch(x){}drawTema();});
 render();
 }
 </script>
