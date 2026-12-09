@@ -156,4 +156,4 @@ Yüksekokullar: Bilgisayar ve Teknoloji Yüksekokulu → Bilgisayar ve Bilişim 
 | Özel Yetenekler & Özellikler | Features & Traits | Fakülte, bölüm, class özellikleri ve özel yetenekler |
 | Katıldığı Etkinlik | Experience Points | Katıldığın ya da düzenlediğin etkinlik sayısı |
 | ZR · KT · FG · KH · TL | Para birimleri | Zar, kitap, figür, kahve kuponu, Türk lirası (isteğe bağlı) |
-| 2. sayfa | — | Yaş, Favori Zar, Kulübe Giriş, Favori Kutu Oyunu, Favori RPG Sistemi, En Çok Kazandığı Oyun, fotoğraf, Anlatabildiği Oyunlar ve Oyun Grubu, Kulüp Hikayesi, Başarılar |
+| 2. sayfa | — | Yaş, Favori Zar, Kulübe Giriş, Favori Kutu Oyunu, Favori RPG Sistemi, En Çok Kazandığı Oyun, fotoğraf, Anlatabildiği Kutu Oyunları ve Bildiği RPG Sistemleri, Kulüp Hikayesi, Başarılar |

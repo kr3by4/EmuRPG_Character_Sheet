@@ -26,4 +26,6 @@ Fakülteler, bölümler, classlar ve skill'ler `index.html` içinde `const DATA=
 
 `name`, `"departments"` listesindeki bölüm adıyla birebir aynı olmalı. `ab` şunlardan biri: `TEK`, `TAS`, `ORG`, `İLT`, `BÜR`, `DAY`.
 
+Anlatılabilen kutu oyunları ve RPG sistemleri aynı satırda `"boardGames"` ve `"rpgSystems"` listeleridir; kulübün oyun kütüphanesinden (emurpg.com) alındı. Kütüphaneye yeni oyun gelince isim olarak eklenmesi yeterli.
+
 PDF'in ya da kural sayfalarının metni değişirse PDF'in yeniden üretilmesi gerekir.
